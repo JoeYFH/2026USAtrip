@@ -78,6 +78,11 @@ p{margin:0}
 .dhead .w{font-size:15px;color:var(--ink-2);margin-top:2px}
 .dhead .city{font-family:var(--f-head);font-size:15px;color:var(--ink-2);text-align:right;white-space:nowrap}
 .dhead .city b{display:block;font-size:22px;color:var(--ink)}
+/* 日期後面淡淡的景點照片：左邊淡出，文字仍然清楚 */
+.dhead.pic{position:relative;isolation:isolate;padding-top:14px}
+.dhead.pic::before{content:"";position:absolute;inset:0 0 1px 30%;z-index:-1;background:var(--pic) center/cover no-repeat;opacity:.28;-webkit-mask-image:linear-gradient(to right,transparent,#000 55%);mask-image:linear-gradient(to right,transparent,#000 55%);border-radius:8px 8px 0 0}
+.picby{font-size:11px;color:var(--ink-3);margin:-14px 0 16px;text-align:right}
+.picby a{color:inherit}
 .theme{font-size:18px;font-weight:700;margin-bottom:18px}
 .theme.g{color:var(--brick)}
 
@@ -277,6 +282,22 @@ var STAY = {
   dc:{k:'今晚住',t:'SpringHill Suites 森特維爾',s:'ok',sl:'已訂',d:'5920 Trinity Parkway, Centreville, VA 20120・有停車場・媽媽、Judy 和小朋友住（Joe 住自己家）',m:'5920 Trinity Parkway Centreville VA 20120'},
   la:{k:'今晚住',t:'Sky High at Beaudry 兩房公寓',s:'ok',sl:'已訂',d:'960 W 7th St, Los Angeles, CA 90017（市中心）・兩房、免費停車、有 WiFi・入住 12/19 15:00–23:00，退房 12/23 11:00–12:00',m:'960 West 7th Street Los Angeles CA 90017'},
   plane:{k:'今晚',t:'在飛機上',d:'長榮 BR015，12/25 清晨到桃園',none:1}
+};
+// 每天日期後面的景點照片：[檔名, Wikimedia Commons 原始檔名（標示來源用）]
+var DAYPIC={
+ d11:['d11.jpg','View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg'],
+ d12:['d12.jpg','Global_Citizen_Festival_Central_Park_New_York_City_from_NYonAir_(15351915006).jpg'],
+ d13:['d13.jpg','Front_view_of_Statue_of_Liberty_(cropped).jpg'],
+ d14:['d14.jpg','Hudson_Yards_Plaza_March_2019_53.jpg'],
+ d15:['d15.jpg','Rockefeller_Christmas_Tree.jpg'],
+ d16:['d16.jpg','Union_Station_Washington_DC.jpg'],
+ d17:['d17.jpg','Patriot_Center_2011.jpg'],
+ d18:['d18.jpg','US_Capitol_east_side.JPG'],
+ d19:['d19.jpg','Hollywood_sign_(8485145044).jpg'],
+ d20:['d20.jpg','Griffith_observatory_2006.jpg'],
+ d21:['d21.jpg','Sleeping_Beauty_Castle_-_February_2024.png'],
+ d22:['d22.jpg','Santa_monica_pier_entrance_evening.jpg'],
+ d23:['d23.jpg','Manhattan_Pier.jpg']
 };
 var DAYS = [
  {id:'d11',n:1,date:'12 月 11 日',w:'星期五',wk:'五',day:11,city:'台北 → 紐約',cc:'出發',theme:'從台北飛紐約',stay:'ny',
@@ -495,7 +516,9 @@ function disneyGuide(){
 }
 function dayHTML(i){
   var d=DAYS[i],h='';
-  h+='<div class="dhead"><div><div class="n">DAY '+String(d.n).padStart(2,'0')+'</div><h1>'+d.date+'</h1><div class="w">'+d.w+'</div></div><div class="city"><b class="c-'+WXCITY[d.id]+'">'+d.city+'</b></div></div>';
+  var pic=DAYPIC[d.id];
+  h+='<div class="dhead'+(pic?' pic':'')+'"'+(pic?' style="--pic:url(img/'+pic[0]+')"':'')+'><div><div class="n">DAY '+String(d.n).padStart(2,'0')+'</div><h1>'+d.date+'</h1><div class="w">'+d.w+'</div></div><div class="city"><b class="c-'+WXCITY[d.id]+'">'+d.city+'</b></div></div>';
+  if(pic)h+='<div class="picby">照片：<a href="https://commons.wikimedia.org/wiki/File:'+pic[1]+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
   h+='<p class="theme'+(d.g?' g':'')+'">'+d.theme+'</p>';
   if(d.notes)h+='<div class="sec-t">提醒</div><ul class="note notes">'+d.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul>';
   h+='<div class="sec-t">今天天氣</div>'+wxHTML(d.id);
