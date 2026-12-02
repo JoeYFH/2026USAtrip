@@ -184,6 +184,10 @@ ul.notes li + li{margin-top:4px}
 .list li.done .mk{background:var(--green);border-color:var(--green)}
 .list .t{font-weight:700}
 .list .s{font-size:15px;color:var(--ink-2)}
+.list .s .maps{margin:4px 0 6px}
+.esta{border-collapse:collapse;margin:4px 0 8px;font-size:14px}
+.esta th,.esta td{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.esta th{background:var(--beige);font-weight:700}
 .list .who{font-size:13px;color:var(--brown);font-weight:700}
 footer{text-align:center;color:var(--ink-3);font-size:13px;padding-block:8px 32px}
 .wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:6px}
@@ -327,7 +331,7 @@ var DAYS = [
 var DRIVE='https://drive.google.com/drive/folders/1yfd0X5hMB1XpWCxIDTtkpaTLv1hptSPw?usp=drive_link';
 function driveHTML(){return '<a class="card drive" href="'+DRIVE+'" target="_blank" rel="noopener"><div class="k">所有預定資料</div><div class="t">預定資料資料夾（Google 雲端）›</div><div class="d">機票、飯店、租車、門票的確認信和收據都放這裡</div></a>';}
 var PREP = [
- ['確認美國 ESTA','妹妹已確認 ✓；還剩 Judy 要確認已核准，上官網輸入護照號碼查詢，順便看護照效期（Miffy 用簽證入境，不用 ESTA）','Judy'],
+ ['確認美國 ESTA','<a class="maps" href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener">ESTA 官方查詢網站 ›</a><table class="esta"><tr><th>誰</th><th>護照英文名字</th><th>狀態</th></tr><tr><td>Judy</td><td>HUANG PEI NING</td><td>待確認</td></tr><tr><td>妹妹</td><td>FAN QIAN LIN</td><td>✓ 已核准</td></tr></table>進網站點「Check Existing Application」→「Check Individual Status」，輸入<b>護照號碼、出生日期、英文姓名、護照發照國家（Taiwan）</b>；看到「AUTHORIZATION APPROVED」就截圖存到預定資料。Miffy 用簽證入境，不用 ESTA。','Judy'],
  ['買旅行用輕便推車','可以收折、能躺的輕便款；尺寸在寬 79 cm、長 132 cm 以內（迪士尼規定），整趟旅行都用','Joe'],
  ['車上的推車、兒童安全座椅','華盛頓那幾天 Joe 的車也準備一套給小朋友用','Joe'],
  ['Miffy 新、舊護照都要帶','用有效的 B1/B2 簽證入境，不走 ESTA；簽證在舊護照上，報到和入境時新、舊兩本一起出示','Miffy'],
