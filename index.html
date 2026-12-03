@@ -351,12 +351,10 @@ var DAYS = [
 var DRIVE='https://drive.google.com/drive/folders/1yfd0X5hMB1XpWCxIDTtkpaTLv1hptSPw?usp=drive_link';
 function driveHTML(){return '<a class="card drive" href="'+DRIVE+'" target="_blank" rel="noopener"><div class="k">所有預定資料</div><div class="t">預定資料資料夾（Google 雲端）›</div><div class="d">機票、飯店、租車、門票的確認信和收據都放這裡</div></a>';}
 var PREP = [
- ['確認美國 ESTA','<a class="maps" href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener">ESTA 官方查詢網站 ›</a><table class="esta"><tr><th>誰</th><th>狀態</th></tr><tr><td>Judy</td><td>待確認</td></tr><tr><td>妹妹</td><td>✓ 已核准</td></tr></table>進網站點「Check Existing Application」→「Check Individual Status」，輸入<b>護照號碼、出生日期、英文姓名、護照發照國家（Taiwan）</b>；看到「AUTHORIZATION APPROVED」就截圖存到預定資料。Miffy 用簽證入境，不用 ESTA。','Judy'],
- ['買旅行用輕便推車','可以收折、能躺的輕便款；尺寸在寬 79 cm、長 132 cm 以內（迪士尼規定），整趟旅行都用','Joe'],
- ['車上的推車、兒童安全座椅','華盛頓那幾天 Joe 的車也準備一套給小朋友用','Joe'],
+ ['買旅行用輕便推車，準備自己車上的推車和兒童安全座椅','輕便推車要可以收折、能躺，尺寸在寬 79 cm、長 132 cm 以內（迪士尼規定），整趟旅行都用；華盛頓那幾天 Joe 的車上也準備一套','Joe'],
  ['Miffy 新、舊護照都要帶','用有效的 B1/B2 簽證入境，不走 ESTA；簽證在舊護照上，報到和入境時新、舊兩本一起出示','Miffy'],
  ['確認 Miffy 的美國簽證','翻開舊護照的美國簽證頁看：<table class="esta"><tr><th>欄位</th><th>要是什麼</th></tr><tr><td>Visa Type/Class</td><td>B1/B2</td></tr><tr><td>Expiration Date</td><td>在 12/11 入境那天之後</td></tr><tr><td>Entries</td><td>M（多次入境）</td></tr><tr><td>姓名、出生日期</td><td>跟新護照一樣</td></tr></table>簽證頁沒有破損、沒有被蓋「CANCELLED」；簽證頁拍照存到預定資料資料夾','Miffy','done'],
- ['下載 Disneyland App','註冊 Disney 帳號後，請 Joe 在他的 App「Family & Friends」把 Judy 加進來，就看得到 12/21 的門票；Joe 的 App 已經確認好票了','Judy'],
+ ['下載 Disneyland App','註冊後跟 Joe 說，Joe 在他的 App「Family & Friends」把 Judy 加進來，就看得到 12/21 的門票','Judy'],
  ['印入境資料紙本','把 Joe 傳的入境資料 PDF 印一份，放隨身包，入境時可以直接拿給移民官看','Judy'],
  ['把尿布型號傳給 Joe','品牌、尺寸（號數），Joe 先在美國買好','Judy'],
  ['準備打包行李的袋子','分裝衣服、小朋友用品的收納袋或購物袋','Miffy'],
@@ -364,16 +362,13 @@ var PREP = [
  ['托運行李每件壓在 23 公斤以內','長榮商務艙可以到 32 公斤，但 12/19 United 國內線每件上限 23 公斤（50 磅），超重要加錢；出發前在家先秤'],
  ['不用帶乳液','Joe 那邊有，大家行李可以少帶一點'],
  ['保暖衣物','紐約、華盛頓白天常只有 0–5°C：厚外套、帽子、手套、圍巾；洛杉磯白天約 20°C'],
+ ['帶克流感','處方藥，出發前先看醫生開（大人、小朋友劑量不同）；放原包裝、帶英文處方或醫生證明，放隨身包'],
  ['網路','美國 eSIM 或上網卡，出發前先買好'],
  ['錢','信用卡為主，帶少量美金現金給小費']
 ];
 var TODO = [
  ['訂阿拉丁的票','百老匯音樂劇《阿拉丁》（Aladdin），在紐約那幾天選一場；<b>注意：劇院規定未滿 4 歲不能入場</b>，3 歲的妹妹不能進去，要安排人陪她','Joe'],
  ['洛杉磯租兒童車','12/19–12/23 在洛杉磯用','Judy'],
- ['決定聖誕燈光選項、買票','12/20 晚上 The Grove／動物園燈會／燈光森林三選一；動物園和燈光森林要先買票，常賣完','Joe'],
- ['訂洛杉磯回華盛頓的機票','12/23 晚上家人搭 BR015 回台北後，Joe 從 LAX 飛回華盛頓（12/23 夜班或 12/24）','Joe'],
- ['取車時把主要駕駛改成 Joe','12/19 在 Sixt 櫃台請他們把主要駕駛改成 Joe（訂單上現在是 Judy）；Joe 要帶駕照和自己名下的信用卡（押金刷這張），Judy 可以加成第二駕駛','Joe'],
- ['討論 12/18 要不要去白宮','目前行程是在南邊 Ellipse 草坪外面看白宮和國家聖誕樹；進白宮參觀要很早申請，時間可能已經來不及','Joe'],
  ['紐約飯店已訂 ✓','Thompson Central Park，12/11–12/16 五晚','','done'],
  ['長島市 Courtyard 已取消 ✓','改住 Thompson Central Park','','done'],
  ['Thompson 兒童用品已請飯店準備 ✓','嬰兒床或加床、墊腳凳、兒童盥洗用品','','done'],
